@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Mate — AI-Powered Financial Independence Platform for Women</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-active { background-color: #7c3aed; color: #ffffff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- ==================== 1. USER REGISTRATION / LOGIN ==================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-purple-50 via-white to-emerald-50">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200 p-8">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-purple-700 uppercase bg-purple-100 rounded-full mb-2">
+          AI Financial Empowerment
+        </span>
+        <h1 class="text-3xl font-extrabold text-slate-900">MONEY MATE</h1>
+        <p class="text-sm text-slate-500 mt-1">AI-Powered Financial Independence Platform for Women</p>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button type="button" id="show-login" class="flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold">Login</button>
+        <button type="button" id="show-register" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Create Account</button>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your registered email" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow transition">
+          Login to Money Mate →
+        </button>
+      </form>
+
+      <form id="register-form" class="space-y-4 hidden">
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Full Name</label>
+          <input type="text" id="register-name" placeholder="Enter your full name" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Email Address</label>
+          <input type="email" id="register-email" placeholder="Create your email login" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700">Password</label>
+          <input type="password" id="register-password" minlength="6" placeholder="Create a password (at least 6 characters)" required
+            class="mt-1 w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow transition">
+          Create Account →
+        </button>
+      </form>
+      <p id="auth-message" class="text-sm text-center text-rose-600 mt-3" role="status"></p>
+      <p class="text-xs text-center text-slate-400 mt-4">
+        Create an account to securely save your dashboard to Firebase and access it across devices.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MONEY MATE WEB APPLICATION ==================== -->
+  <div id="app-screen" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-lg">₹</div>
+          <div>
+            <span class="font-bold text-lg text-slate-900">MONEY MATE</span>
+            <span class="hidden sm:inline text-xs text-slate-500 ml-2">Web Application</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-slate-600">Welcome, <strong id="user-display-name">Priya</strong></span>
+          <button onclick="logout()" class="text-xs px-3 py-1.5 rounded-md border border-slate-300 hover:bg-slate-100">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
+
+      <!-- ==================== 5. PERSONALIZED RESULTS BANNER ==================== -->
+      <section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Personalized Results Engine</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5" id="personalized-headline">
+              Welcome to Money Mate! Add your first transaction and savings goal to get started.
+            </h2>
+            <p class="text-sm text-slate-600" id="personalized-subtext">
+              Your income, expenses and savings progress will appear here.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Total Income</div>
+              <div class="text-base font-bold text-emerald-600" id="stat-income">₹0</div>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Total Expenses</div>
+              <div class="text-base font-bold text-rose-600" id="stat-expense">₹0</div>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-xl border border-amber-200">
+              <div class="text-xs text-slate-500">Net Savings</div>
+              <div class="text-base font-bold text-purple-700" id="stat-balance">₹0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. USER DASHBOARD (6 MODULES NAVIGATION) ==================== -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+        <button onclick="switchTab('tracker')" id="tab-tracker" class="tab-btn tab-active px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+          1. Income & Expense
+        </button>
+        <button onclick="switchTab('savings')" id="tab-savings" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          2. Savings Planner
+        </button>
+        <button onclick="switchTab('learning')" id="tab-learning" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          3. Learning Hub
+        </button>
+        <button onclick="switchTab('opportunities')" id="tab-opportunities" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          4. Income Finder
+        </button>
+        <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          5. AI Assistant
+        </button>
+        <button onclick="switchTab('scam')" id="tab-scam" class="tab-btn px-3 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+          6. Scam Awareness
+        </button>
+      </nav>
+
+      <!-- ==================== MODULE 1: INCOME & EXPENSE TRACKER ==================== -->
+      <section id="panel-tracker" class="module-panel grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add Transaction Form -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-slate-900">Log Transaction</h3>
+          <form id="tx-form" class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Type</label>
+              <select id="tx-type" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                <option value="income">Income (+)</option>
+                <option value="expense">Expense (-)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Description</label>
+              <input type="text" id="tx-desc" placeholder="e.g., Custom Cake Order / Groceries" required
+                class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Category</label>
+              <select id="tx-category" class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                <option value="Business / Side Hustle">Business / Side Hustle</option>
+                <option value="Salary / Freelance">Salary / Freelance</option>
+                <option value="Household & Groceries">Household & Groceries</option>
+                <option value="Utilities & Bills">Utilities & Bills</option>
+                <option value="Inventory / Supplies">Inventory / Supplies</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Amount (₹)</label>
+              <input type="number" id="tx-amount" min="1" placeholder="1500" required
+                class="mt-1 w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg text-sm">
+              + Add Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- Spending Summary Chart -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <h3 class="font-bold text-lg text-slate-900 mb-2">Spending Summary</h3>
+          <div class="relative h-56 w-full flex items-center justify-center">
+            <canvas id="expenseChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 text-center mt-2">Real-time category breakdown synced with Backend Database</p>
+        </div>
+
+        <!-- Recent Transactions Ledger -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-lg text-slate-900">Recent Ledger</h3>
+            <span class="text-xs text-slate-400">Delete an incorrect entry</span>
+          </div>
+          <ul id="tx-list" class="divide-y divide-slate-100 max-h-72 overflow-y-auto text-sm"></ul>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 2: SAVINGS GOAL PLANNER ==================== -->
+      <section id="panel-savings" class="module-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-xl text-slate-900" id="goal-title">Your savings goal</h3>
+              <p class="text-sm text-slate-500">Enter your own goal name and target amount below.</p>
+            </div>
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full" id="goal-percent-badge">0%</span>
+          </div>
+
+          <div class="w-full bg-slate-200 rounded-full h-5 overflow-hidden">
+            <div id="goal-progress-bar" class="bg-emerald-500 h-5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex justify-between text-sm font-medium">
+            <span>Saved: <strong class="text-emerald-600" id="goal-saved-amt">₹0</strong></span>
+            <span>Target: <strong id="goal-target-amt">Not set</strong></span>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div>
+              <label for="new-goal-title" class="block text-xs font-semibold text-slate-600 mb-1">Savings goal name</label>
+              <input type="text" id="new-goal-title" maxlength="80" placeholder="e.g. Buy a laptop / Emergency fund"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label for="new-goal-target" class="block text-xs font-semibold text-slate-600 mb-1">Target amount (₹)</label>
+              <input type="number" id="new-goal-target" min="1" step="0.01" placeholder="Enter your target amount"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <button type="button" onclick="updateSavingsGoal()" class="w-full px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-semibold hover:bg-slate-800">
+              Save Savings Goal
+            </button>
+            <p id="goal-message" class="text-sm text-slate-500" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 3: FINANCIAL LEARNING HUB ==================== -->
+      <section id="panel-learning" class="module-panel hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 1 • Budgeting</span>
+          <h4 class="font-bold text-lg mt-1">Budgeting & The 50-30-20 Rule</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Learn how to divide income between needs, wants and savings.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-1" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/FAGJ0ST-kXs?enablejsapi=1&rel=0" title="Budgeting and the 50-30-20 rule" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-1" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-1" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 2 • Investing</span>
+          <h4 class="font-bold text-lg mt-1">SIPs, Gold Bonds & Safe Investing</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Understand SIPs, compounding and investment risks before investing.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-2" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/ZXLATRO3Ifw?enablejsapi=1&rel=0" title="How to start SIP in mutual funds" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-2" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-2" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <span class="text-xs font-bold text-purple-600 uppercase">Module 3 • Business Support</span>
+          <h4 class="font-bold text-lg mt-1">Mudra Loans & Women Entrepreneurs</h4>
+          <p class="text-sm text-slate-600 mt-2 mb-3">Learn how the PM Mudra Yojana supports small businesses and entrepreneurs.</p>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900">
+            <iframe id="lesson-video-3" class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/bVh8ATxsAc4?enablejsapi=1&rel=0" title="Pradhan Mantri Mudra Yojana" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <p id="lesson-status-3" class="mt-3 text-sm text-amber-700">Watch the video until the end to complete this lesson.</p>
+          <button id="lesson-button-3" type="button" disabled class="mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed">Watch video to unlock completion</button>
+        </div>
+        <p class="md:col-span-2 xl:col-span-3 text-xs text-slate-500">Lesson completion is recorded automatically when the embedded video reaches the end. Videos are hosted on YouTube, so an internet connection is required.</p>
+      </section>
+
+      <!-- ==================== MODULE 4: INCOME OPPORTUNITY FINDER ==================== -->
+      <section id="panel-opportunities" class="module-panel hidden space-y-5">
+        <div class="bg-gradient-to-r from-purple-700 to-indigo-600 text-white p-6 rounded-2xl">
+          <h3 class="text-2xl font-bold">Find Ways to Earn</h3>
+          <p class="mt-2 text-sm text-purple-100">Explore home-based businesses, flexible work and skill-based opportunities. Search and filter ideas that match your interests.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Matching opportunities</div><div id="opportunity-count" class="text-2xl font-bold">6</div></div>
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Opportunity categories</div><div class="text-2xl font-bold">3</div></div>
+            <div class="bg-white/15 rounded-xl p-3"><div class="text-xs text-purple-100">Saved ideas</div><div id="saved-opportunity-count" class="text-2xl font-bold">0</div></div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="opportunity-search" type="search" placeholder="Search jobs, skills or keywords..." class="px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+          <select id="opportunity-type" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"><option value="all">All opportunity types</option><option value="Home-based">Home-based</option><option value="Remote">Remote / Flexible</option><option value="Skill-based">Skill-based</option></select>
+          <select id="opportunity-time" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"><option value="all">Any time commitment</option><option value="few-hours">A few hours / week</option><option value="part-time">Part-time</option><option value="full-time">Full-time</option></select>
+        </div>
+        <div id="opportunity-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        <p class="text-xs text-slate-500">Earnings are illustrative estimates, not guaranteed income. Verify employers and customers before sharing personal details. Never pay a fee to unlock a job.</p>
+      </section>
+
+      <!-- ==================== MODULE 5: AI FINANCIAL ASSISTANT ==================== -->
+      <section id="panel-ai" class="module-panel hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-3xl mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <div>
+            <h3 class="font-bold text-lg text-slate-900">Money Mate AI Financial Assistant</h3>
+            <p class="text-xs text-slate-500">Ask about budgeting, savings plans, SIPs, or small business pricing</p>
+          </div>
+          <span class="px-2.5 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full">AI Online</span>
+        </div>
+
+        <div id="chat-box" class="h-64 overflow-y-auto space-y-3 p-3 bg-slate-50 rounded-xl border border-slate-200 mb-4 text-sm">
+          <div class="bg-purple-100 text-purple-900 p-3 rounded-xl max-w-md">
+            Namaste! I'm your Money Mate AI. Based on your current net savings, you're doing great. Ask me anything—like <em>"How much should I save weekly for my oven?"</em> or <em>"How do I start a ₹1,000 SIP?"</em>
+          </div>
+        </div>
+
+        <form id="chat-form" class="flex gap-2">
+          <input type="text" id="chat-input" placeholder="Type your financial question here..." required
+            class="flex-1 px-4 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+          <button type="submit" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg text-sm">
+            Ask AI
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== MODULE 6: SCAM AWARENESS & DETECTOR ==================== -->
+      <section id="panel-scam" class="module-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-lg text-slate-900">AI Suspicious Message / UPI Scam Checker</h3>
+          <p class="text-sm text-slate-600">Paste any SMS, WhatsApp forward, or payment link below to check for fraud red flags before clicking or sharing an OTP.</p>
+          <textarea id="scam-input" rows="4"
+            class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none"
+            placeholder="Paste suspicious text here..."></textarea>
+          <button onclick="analyzeScam()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-lg text-sm">
+            Scan Message for Fraud
+          </button>
+          <div id="scam-result" class="hidden p-4 rounded-xl text-sm"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-bold text-lg text-slate-900">Golden Rules of Digital Safety</h3>
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-sm">
+            <strong class="text-rose-800">1. UPI PIN is ONLY for Sending Money:</strong> You never need to enter a UPI PIN or scan a QR code to <em>receive</em> money.
+          </div>
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm">
+            <strong class="text-amber-800">2. Fake Work-From-Home Task Scams:</strong> Never pay a "registration fee" or "security deposit" to unlock typing or YouTube-like jobs.
+          </div>
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm">
+            <strong class="text-blue-800">3. Emergency Helpline:</strong> If defrauded, immediately call <strong>1930</strong> (National Cyber Crime Helpline) or report on cybercrime.gov.in.
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Backend Status Footer -->
+    <footer class="bg-white border-t border-slate-200 py-3 px-6 text-xs text-slate-500 flex justify-between items-center">
+      <span>Architecture: Firebase Authentication → Personal Dashboard → 6 Modules → Cloud Firestore</span>
+      <span class="text-emerald-600 font-semibold">● Firebase Cloud Database</span>
+    </footer>
+  </div>
+
+  <!-- ==================== 4. BACKEND LOGIC & DATABASE SIMULATION ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("pageshow", () => window.scrollTo(0, 0));
+
+    // ==================== FIREBASE CONFIGURATION ====================
+    // Replace the placeholder values below with your Firebase Web App config.
+    // Firebase Console > Project settings > General > Your apps > SDK setup.
+    const firebaseConfig = {
+      apiKey: "AIzaSyDHwl4VBgohc5yn12AO0s1ShrlfmYHAPI0",
+      authDomain: "money-mate-332e5.firebaseapp.com",
+      projectId: "money-mate-332e5",
+      storageBucket: "money-mate-332e5.firebasestorage.app",
+      messagingSenderId: "741690830662",
+      appId: "1:741690830662:web:fe6712a901862bc1c83f47",
+      measurementId: "G-9NYSHXS836"
+    };
+
+    const firebaseConfigured =
+      firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY" &&
+      firebaseConfig.projectId !== "PASTE_YOUR_PROJECT_ID";
+
+    let auth = null;
+    let cloudDB = null;
+    if (firebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      cloudDB = firebase.firestore();
+    }
+
+    // Dashboard data is stored in Firestore under the authenticated user's UID.
+    // The old Local Storage key is read only once to offer migration of old records.
+    const DATA_PREFIX = "moneyMateDB_";
+    let appState = null;
+    let currentUserEmail = null;
+    let currentUserUid = null;
+    let expenseChartInstance = null;
+
+    function setAuthMessage(message, success = false) {
+      const el = document.getElementById("auth-message");
+      el.className = `text-sm text-center mt-3 ${success ? "text-emerald-600" : "text-rose-600"}`;
+      el.textContent = message;
+    }
+
+    function userDataRef(uid) {
+      return cloudDB.collection("users").doc(uid).collection("privateData").doc("moneyMate");
+    }
+
+    async function saveDB() {
+      if (!appState || !currentUserUid || !cloudDB) return;
+      renderAll();
+      try {
+        await userDataRef(currentUserUid).set({
+          ...appState,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (error) {
+        console.error("Cloud save failed:", error);
+        setAuthMessage("Your changes could not sync to Firebase. Check your internet connection and Firestore rules.");
+      }
+    }
+
+    function makeDefaultState(name, email) {
+      return {
+        user: { name, email },
+        goal: { title: "", target: 0 },
+        completedLessons: [],
+        savedOpportunities: [],
+        transactions: []
+      };
+    }
+
+    function normalizeAppState(data, name, email) {
+      const state = data && typeof data === "object" ? data : makeDefaultState(name, email);
+      if (!state.user) state.user = { name, email };
+      if (!state.user.name) state.user.name = name;
+      state.user.email = email;
+      if (!state.goal || typeof state.goal !== "object") state.goal = { title: "", target: 0 };
+      // Remove the old built-in example goal so each user can enter their own goal.
+      if (state.goal.title === "My Savings Goal" || state.goal.title === "Commercial Baking Oven & Emergency Fund") {
+        state.goal = { title: "", target: 0 };
+      }
+      state.goal.title = typeof state.goal.title === "string" ? state.goal.title : "";
+      state.goal.target = Number.isFinite(Number(state.goal.target)) && Number(state.goal.target) > 0
+        ? Number(state.goal.target) : 0;
+      if (!Array.isArray(state.transactions)) state.transactions = [];
+      if (!Array.isArray(state.completedLessons)) state.completedLessons = [];
+      if (!Array.isArray(state.savedOpportunities)) state.savedOpportunities = [];
+      return state;
+    }
+
+    function showAuthMode(mode) {
+      const login = mode === "login";
+      document.getElementById("login-form").classList.toggle("hidden", !login);
+      document.getElementById("register-form").classList.toggle("hidden", login);
+      document.getElementById("show-login").className = login
+        ? "flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold"
+        : "flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold";
+      document.getElementById("show-register").className = login
+        ? "flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold"
+        : "flex-1 py-2 rounded-lg bg-purple-600 text-white font-semibold";
+      document.getElementById("auth-message").textContent = "";
+    }
+
+    document.getElementById("show-login").addEventListener("click", () => showAuthMode("login"));
+    document.getElementById("show-register").addEventListener("click", () => showAuthMode("register"));
+
+    function firebaseErrorMessage(error) {
+      const messages = {
+        "auth/email-already-in-use": "This email already has an account. Please log in.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Please choose a password with at least 6 characters.",
+        "auth/invalid-credential": "Incorrect email or password. Please try again.",
+        "auth/user-not-found": "No account was found for this email. Please create an account.",
+        "auth/wrong-password": "Incorrect email or password. Please try again.",
+        "auth/network-request-failed": "Network error. Check your internet connection and try again.",
+        "permission-denied": "Firebase denied access. Check your Firestore security rules."
+      };
+      return messages[error.code] || error.message || "Something went wrong. Please try again.";
+    }
+
+    // Registration uses Firebase Authentication; passwords are never stored in this HTML or Firestore.
+    document.getElementById("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!firebaseConfigured) {
+        setAuthMessage("Firebase is not configured yet. Add your Firebase Web App config in the code first.");
+        return;
+      }
+      const name = document.getElementById("register-name").value.trim();
+      const email = document.getElementById("register-email").value.trim().toLowerCase();
+      const password = document.getElementById("register-password").value;
+      try {
+        const credential = await auth.createUserWithEmailAndPassword(email, password);
+        await credential.user.updateProfile({ displayName: name });
+        await userDataRef(credential.user.uid).set(makeDefaultState(name, email));
+        await auth.signOut();
+        document.getElementById("register-form").reset();
+        document.getElementById("login-email").value = email;
+        showAuthMode("login");
+        setAuthMessage("Account created successfully in Firebase. Please log in.", true);
+      } catch (error) {
+        console.error("Registration failed:", error);
+        setAuthMessage(firebaseErrorMessage(error));
+      }
+    });
+
+    async function loadUserDashboard(user) {
+      currentUserUid = user.uid;
+      currentUserEmail = (user.email || "").toLowerCase();
+      const profileName = user.displayName || currentUserEmail.split("@")[0] || "User";
+      const cloudDoc = await userDataRef(user.uid).get();
+
+      if (cloudDoc.exists) {
+        appState = normalizeAppState(cloudDoc.data(), profileName, currentUserEmail);
+      } else {
+        // One-time migration of this email's old browser-only dashboard data, if present.
+        const oldData = localStorage.getItem(DATA_PREFIX + currentUserEmail);
+        appState = normalizeAppState(oldData ? JSON.parse(oldData) : null, profileName, currentUserEmail);
+        await userDataRef(user.uid).set(appState);
+      }
+
+      initLessonPlayers();
+      updateLessonCards();
+      document.getElementById("login-form").reset();
+      document.getElementById("user-display-name").textContent = appState.user.name;
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      switchTab("tracker");
+      renderAll();
+      renderOpportunities();
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!firebaseConfigured) {
+        setAuthMessage("Firebase is not configured yet. Add your Firebase Web App config in the code first.");
+        return;
+      }
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      try {
+        setAuthMessage("Signing in…", true);
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        await loadUserDashboard(credential.user);
+      } catch (error) {
+        console.error("Login failed:", error);
+        setAuthMessage(firebaseErrorMessage(error));
+      }
+    });
+
+    async function logout() {
+      try {
+        if (appState && currentUserUid) await saveDB();
+        if (auth) await auth.signOut();
+      } catch (error) {
+        console.error("Logout/save failed:", error);
+      }
+      appState = null;
+      currentUserEmail = null;
+      currentUserUid = null;
+      if (expenseChartInstance) {
+        expenseChartInstance.destroy();
+        expenseChartInstance = null;
+      }
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      showAuthMode("login");
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+
+    if (!firebaseConfigured) {
+      setAuthMessage("Setup required: add your Firebase Web App configuration to connect Money Mate.");
+    }
+
+    // Income Finder catalogue and per-account saved ideas.
+    const opportunities = [
+      {id:"baking",title:"Home Baking & Custom Orders",type:"Home-based",time:"part-time",range:"₹8,000–₹25,000 / month",skills:"Baking, cooking, customer service",description:"Prepare cakes, snacks or festive hampers from home and take pre-orders from nearby customers.",steps:["Choose a small menu and calculate ingredient costs.","Take clear sample photos and prepare a price list.","Start with known customers and collect feedback."],note:"Check applicable food-safety and local business requirements."},
+      {id:"tailoring",title:"Tailoring & Alteration Services",type:"Home-based",time:"few-hours",range:"₹5,000–₹18,000 / month",skills:"Stitching, measurement, design",description:"Offer clothing repairs, alterations and simple custom stitching services.",steps:["List services and delivery times.","Photograph sample work.","Ask nearby boutiques and neighbours for referrals."],note:"Confirm measurements, delivery dates and payment terms."},
+      {id:"books",title:"Small-Business Bookkeeping",type:"Remote",time:"part-time",range:"₹8,000–₹22,000 / month",skills:"Basic maths, spreadsheets, record keeping",description:"Help small shops record sales, expenses, invoices and monthly summaries.",steps:["Practise spreadsheet-based records.","Create a sample monthly report.","Approach verified local businesses with a clear service offer."],note:"Keep client financial information private and agree on scope in writing."},
+      {id:"social",title:"Social Media Page Assistant",type:"Remote",time:"part-time",range:"₹7,000–₹20,000 / month",skills:"Phone photography, writing, social media",description:"Create posts, reply to enquiries and maintain product catalogues for small businesses.",steps:["Prepare five sample posts.","Choose a business category you understand.","Offer a small trial package with clear deliverables."],note:"Never ask for or share account passwords; use delegated access."},
+      {id:"tutoring",title:"Online or Home Tutoring",type:"Skill-based",time:"few-hours",range:"₹4,000–₹20,000 / month",skills:"Subject knowledge, communication, teaching",description:"Teach school subjects, languages or practical skills in small groups.",steps:["Select subjects and age groups you can teach.","Prepare a short demo lesson.","Set class timings, fees and cancellation rules."],note:"Use parent-approved communication for sessions with minors."},
+      {id:"crafts",title:"Handmade Products & Workshops",type:"Skill-based",time:"part-time",range:"₹5,000–₹18,000 / month",skills:"Craft, art, jewellery, decoration",description:"Sell handmade gifts or conduct small art, craft or hobby workshops.",steps:["Choose a product with manageable material costs.","Make samples and calculate a fair price.","Promote through community groups and local events."],note:"Include materials, packaging, delivery and platform costs in pricing."}
+    ];
+
+    function renderOpportunities() {
+      const list = document.getElementById("opportunity-list");
+      if (!list || !appState) return;
+      if (!Array.isArray(appState.savedOpportunities)) appState.savedOpportunities = [];
+      const q = document.getElementById("opportunity-search").value.toLowerCase().trim();
+      const type = document.getElementById("opportunity-type").value;
+      const time = document.getElementById("opportunity-time").value;
+      const filtered = opportunities.filter(item => (type === "all" || item.type === type) && (time === "all" || item.time === time) && (!q || [item.title,item.description,item.skills,item.type].join(" ").toLowerCase().includes(q)));
+      document.getElementById("opportunity-count").textContent = filtered.length;
+      document.getElementById("saved-opportunity-count").textContent = appState.savedOpportunities.length;
+      if (!filtered.length) { list.innerHTML = '<div class="col-span-full bg-white rounded-xl p-8 text-center text-slate-500">No matching opportunities. Try another search or filter.</div>'; return; }
+      list.innerHTML = filtered.map(item => {
+        const saved = appState.savedOpportunities.includes(item.id);
+        return `<article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <div class="flex justify-between items-center gap-2"><span class="px-2.5 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-md">${item.type}</span><button type="button" data-save-opportunity="${item.id}" class="text-xs font-semibold text-purple-700">${saved ? "★ Saved" : "☆ Save idea"}</button></div>
+          <h4 class="font-bold text-lg mt-3">${item.title}</h4><p class="text-sm text-slate-600 mt-2">${item.description}</p>
+          <p class="mt-3 text-sm font-semibold text-emerald-700">Illustrative earning range: ${item.range}</p><p class="mt-2 text-xs text-slate-500"><strong>Useful skills:</strong> ${item.skills}</p>
+          <p class="mt-3 text-xs font-bold text-slate-700">How to get started</p><ol class="list-decimal pl-5 mt-1 text-xs text-slate-600 space-y-1">${item.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+          <p class="mt-3 p-2 bg-amber-50 rounded-lg text-xs text-amber-800"><strong>Tip:</strong> ${item.note}</p></article>`;
+      }).join("");
+      list.querySelectorAll("[data-save-opportunity]").forEach(button => button.addEventListener("click", () => {
+        const id = button.dataset.saveOpportunity;
+        appState.savedOpportunities = appState.savedOpportunities.includes(id) ? appState.savedOpportunities.filter(x => x !== id) : [...appState.savedOpportunities, id];
+        saveDB(); renderOpportunities();
+      }));
+    }
+    ["opportunity-search","opportunity-type","opportunity-time"].forEach(id => document.getElementById(id).addEventListener(id === "opportunity-search" ? "input" : "change", renderOpportunities));
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll(".module-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`panel-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("tab-active");
+        btn.classList.add("text-slate-600");
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add("tab-active");
+      activeBtn.classList.remove("text-slate-600");
+    }
+
+    // Add Transaction
+    document.getElementById("tx-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newTx = {
+        id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+        type: document.getElementById("tx-type").value,
+        desc: document.getElementById("tx-desc").value,
+        category: document.getElementById("tx-category").value,
+        amount: parseFloat(document.getElementById("tx-amount").value)
+      };
+      appState.transactions.unshift(newTx);
+      document.getElementById("tx-desc").value = "";
+      document.getElementById("tx-amount").value = "";
+      saveDB();
+    });
+
+    // Save the user's own savings goal name and target amount.
+    function updateSavingsGoal() {
+      if (!appState) return;
+      const titleInput = document.getElementById("new-goal-title");
+      const targetInput = document.getElementById("new-goal-target");
+      const message = document.getElementById("goal-message");
+      const title = titleInput.value.trim();
+      const target = Number(targetInput.value);
+
+      if (!title) {
+        message.textContent = "Please enter a name for your savings goal.";
+        message.className = "text-sm text-rose-600";
+        titleInput.focus();
+        return;
+      }
+      if (!targetInput.value || !Number.isFinite(target) || target <= 0) {
+        message.textContent = "Please enter a target amount greater than ₹0.";
+        message.className = "text-sm text-rose-600";
+        targetInput.focus();
+        return;
+      }
+
+      appState.goal = { title, target };
+      message.textContent = "Your savings goal has been saved.";
+      message.className = "text-sm text-emerald-700";
+      saveDB();
+    }
+
+    // YouTube player API: a lesson is completed only when its video reaches the end.
+    const lessonPlayers = {};
+    let youtubeApiReady = false;
+
+    function initLessonPlayers() {
+      if (!youtubeApiReady || !window.YT || !YT.Player) return;
+      [1, 2, 3].forEach((lessonId) => {
+        if (lessonPlayers[lessonId]) return;
+        lessonPlayers[lessonId] = new YT.Player(`lesson-video-${lessonId}`, {
+          events: {
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.ENDED) completeLesson(lessonId);
+            }
+          }
+        });
+      });
+    }
+
+    function completeLesson(lessonId) {
+      if (!appState || !currentUserEmail) return;
+      if (!appState.completedLessons.includes(lessonId)) {
+        appState.completedLessons.push(lessonId);
+        saveDB();
+      }
+      updateLessonCards();
+    }
+
+    function updateLessonCards() {
+      if (!appState) return;
+      [1, 2, 3].forEach((lessonId) => {
+        const completed = appState.completedLessons.includes(lessonId);
+        const status = document.getElementById(`lesson-status-${lessonId}`);
+        const button = document.getElementById(`lesson-button-${lessonId}`);
+        if (!status || !button) return;
+        if (completed) {
+          status.textContent = "Video finished — lesson completed and saved to your account.";
+          status.className = "mt-3 text-sm text-emerald-700";
+          button.disabled = true;
+          button.textContent = "✓ Completed";
+          button.className = "mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-emerald-100 text-emerald-800 cursor-default";
+        } else {
+          status.textContent = "Watch the video until the end to complete this lesson.";
+          status.className = "mt-3 text-sm text-amber-700";
+          button.disabled = true;
+          button.textContent = "Watch video to unlock completion";
+          button.className = "mt-2 w-full py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-500 cursor-not-allowed";
+        }
+      });
+    }
+
+    // Called automatically when the YouTube IFrame API has loaded.
+    window.onYouTubeIframeAPIReady = function () {
+      youtubeApiReady = true;
+      initLessonPlayers();
+    };
+
+    // AI Financial Assistant Logic
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById("chat-input");
+      const userMsg = inputEl.value.trim();
+      if (!userMsg) return;
+
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML += `<div class="bg-white border border-slate-200 p-3 rounded-xl max-w-md ml-auto text-right">${userMsg}</div>`;
+      inputEl.value = "";
+
+      const totals = calculateTotals();
+      const remaining = Math.max(0, appState.goal.target - totals.balance);
+      let reply = `Based on your net savings of ₹${totals.balance.toLocaleString("en-IN")}, you need ₹${remaining.toLocaleString("en-IN")} more to reach your goal (${appState.goal.title}). Setting aside ₹${Math.ceil(remaining / 8).toLocaleString("en-IN")}/week will get you there in 2 months!`;
+
+      if (userMsg.toLowerCase().includes("sip") || userMsg.toLowerCase().includes("invest")) {
+        reply = `With your current surplus, starting a ₹2,000/month Nifty 50 Index SIP could grow to ~₹1.6 Lakhs in 5 years at 12% p.a., while keeping your emergency fund liquid.`;
+      } else if (userMsg.toLowerCase().includes("loan") || userMsg.toLowerCase().includes("mudra")) {
+        reply = `Under PM Mudra Yojana (Shishu/Kishore), women entrepreneurs can apply for collateral-free business loans up to ₹50,000–₹5 Lakhs with an Udyam Registration certificate and 6 months of income records from Money Mate!`;
+      }
+
+      setTimeout(() => {
+        chatBox.innerHTML += `<div class="bg-purple-100 text-purple-900 p-3 rounded-xl max-w-md">${reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 400);
+    });
+
+    // Scam Analyzer Logic
+    function analyzeScam() {
+      const text = document.getElementById("scam-input").value.toLowerCase();
+      const resBox = document.getElementById("scam-result");
+      const redFlags = ["upi pin", "won", "lottery", "bit.ly", "urgent", "kyc", "otp", "registration fee", "reward", "click"];
+      const matched = redFlags.filter(flag => text.includes(flag));
+
+      resBox.classList.remove("hidden");
+      if (matched.length >= 2) {
+        resBox.className = "p-4 rounded-xl text-sm bg-rose-100 border border-rose-300 text-rose-900";
+        resBox.innerHTML = `<strong>🚨 HIGH RISK SCAM DETECTED!</strong><br/>Red flags found: <em>${matched.join(", ")}</em>. Do NOT click the link or enter your UPI PIN. Block and report the sender immediately.`;
+      } else if (matched.length === 1) {
+        resBox.className = "p-4 rounded-xl text-sm bg-amber-100 border border-amber-300 text-amber-900";
+        resBox.innerHTML = `<strong>⚠️ CAUTION ADVISED:</strong> Contains suspicious keyword (<em>${matched[0]}</em>). Verify directly through your bank's official app before taking action.`;
+      } else {
+        resBox.className = "p-4 rounded-xl text-sm bg-emerald-100 border border-emerald-300 text-emerald-900";
+        resBox.innerHTML = `<strong>✅ No obvious scam keywords detected.</strong> Still, never share your OTP or UPI PIN with anyone.`;
+      }
+    }
+
+    // Core Analytics & Rendering Engine
+    function calculateTotals() {
+      let income = 0, expense = 0;
+      const categoryMap = {};
+      appState.transactions.forEach(tx => {
+        if (tx.type === "income") {
+          income += tx.amount;
+        } else {
+          expense += tx.amount;
+          categoryMap[tx.category] = (categoryMap[tx.category] || 0) + tx.amount;
+        }
+      });
+      return { income, expense, balance: Math.max(0, income - expense), categoryMap };
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderAll() {
+      if (!appState) return;
+      const { income, expense, balance, categoryMap } = calculateTotals();
+      const hasGoal = Boolean(appState.goal.title && appState.goal.target > 0);
+      const pct = hasGoal ? Math.min(100, Math.round((balance / appState.goal.target) * 100)) : 0;
+
+      // Header & Personalized Results Banner
+      document.getElementById("user-display-name").innerText = appState.user.name;
+      document.getElementById("stat-income").innerText = `₹${income.toLocaleString("en-IN")}`;
+      document.getElementById("stat-expense").innerText = `₹${expense.toLocaleString("en-IN")}`;
+      document.getElementById("stat-balance").innerText = `₹${balance.toLocaleString("en-IN")}`;
+
+      document.getElementById("personalized-headline").innerText = hasGoal
+        ? `You have achieved ${pct}% of your "${appState.goal.title}" goal!`
+        : "Welcome to Money Mate! Set a savings goal to track your progress.";
+      document.getElementById("personalized-subtext").innerText = hasGoal
+        ? `Spending Summary: ₹${expense.toLocaleString("en-IN")} spent • Savings Progress: ₹${balance.toLocaleString("en-IN")} / ₹${appState.goal.target.toLocaleString("en-IN")} • Learning Support: ${appState.completedLessons.length}/3 modules completed`
+        : `Spending Summary: ₹${expense.toLocaleString("en-IN")} spent • Net Savings: ₹${balance.toLocaleString("en-IN")} • Learning Support: ${appState.completedLessons.length}/3 modules completed`;
+
+      // Savings Planner
+      document.getElementById("goal-title").innerText = hasGoal ? appState.goal.title : "Your savings goal";
+      document.getElementById("goal-percent-badge").innerText = hasGoal ? `${pct}% Complete` : "Not set";
+      document.getElementById("goal-progress-bar").style.width = `${pct}%`;
+      document.getElementById("goal-saved-amt").innerText = `₹${balance.toLocaleString("en-IN")}`;
+      document.getElementById("goal-target-amt").innerText = hasGoal ? `₹${appState.goal.target.toLocaleString("en-IN")}` : "Not set";
+      document.getElementById("new-goal-title").value = appState.goal.title;
+      document.getElementById("new-goal-target").value = hasGoal ? appState.goal.target : "";
+
+      // Ledger List
+      const listEl = document.getElementById("tx-list");
+      listEl.innerHTML = appState.transactions.map(tx => `
+        <li class="py-2.5 flex justify-between items-center gap-3">
+          <div class="min-w-0">
+            <div class="font-medium text-slate-800 break-words">${escapeHTML(tx.desc)}</div>
+            <div class="text-xs text-slate-400">${escapeHTML(tx.category)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-bold ${tx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">
+              ${tx.type === 'income' ? '+' : '-'}₹${Number(tx.amount).toLocaleString("en-IN")}
+            </span>
+            <button type="button" data-delete-tx="${String(tx.id)}" aria-label="Delete ${escapeHTML(tx.desc)}"
+              class="text-xs px-2 py-1 rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50">Delete</button>
+          </div>
+        </li>
+      `).join("") || '<li class="py-6 text-center text-slate-400">No transactions yet. Add your first income or expense.</li>';
+
+      listEl.querySelectorAll("[data-delete-tx]").forEach(button => {
+        button.addEventListener("click", () => {
+          const transaction = appState.transactions.find(tx => String(tx.id) === button.dataset.deleteTx);
+          if (!transaction) return;
+          if (!window.confirm(`Delete this ${transaction.type} entry: "${transaction.desc}" for ₹${Number(transaction.amount).toLocaleString("en-IN")}?`)) return;
+          appState.transactions = appState.transactions.filter(tx => String(tx.id) !== button.dataset.deleteTx);
+          saveDB(); // Updates the ledger, totals, chart and saved account data.
+        });
+      });
+
+      // Chart.js Doughnut Chart
+      const ctx = document.getElementById("expenseChart").getContext("2d");
+      if (expenseChartInstance) expenseChartInstance.destroy();
+      expenseChartInstance = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(categoryMap),
+          datasets: [{
+            data: Object.values(categoryMap),
+            backgroundColor: ["#7c3aed", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    // Do not load or display any user's dashboard before login.
+  </script>
+</body>
+</html>
